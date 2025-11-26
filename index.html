@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>MENOSTORE780</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MENO STORE - GOLD NEON (V5: Pro Design)</title>
+
+<style>
+
+  /* --- التصميم المُعاد (أسود وذهبي نيون) --- */
+
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  body {
+
+    font-family: "Cairo", sans-serif;
+
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* خلفية داكنة متدرجة */
+
+    color: white;
+
+    text-align: center;
+
+    margin: 0;
+
+    padding: 0;
+
+    min-height: 100vh;
+
+  }
+
+  /* تأثير العناوين النيوني */
+
+  h1 {
+
+    margin: 20px 0;
+
+    color: gold;
+
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #FFC107;
+
+  }
+
+  h2, h3 { color: #00FFFF; text-shadow: 0 0 5px #00FFFF; margin: 15px 0; }
+
+  /* الحاويات */
+
+  .view-section { display: none; padding: 20px; animation: fadeIn 0.5s; }
+
+  .view-section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* الأزرار والحقول */
+
+  input, select, textarea {
+
+    width: 90%; max-width: 400px;
+
+    padding: 12px; margin: 8px 0;
+
+    border-radius: 8px; border: 1px solid gold;
+
+    background: rgba(0,0,0,0.5); color: white;
+
+    font-size: 16px; text-align: center; outline: none;
+
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+
+  }
+
+  
+
+  button {
+
+    background: linear-gradient(45deg, #FFD700, #FFC107);
+
+    color: black;
+
+    border: none; border-radius: 8px;
+
+    padding: 10px 20px; font-size: 16px;
+
+    cursor: pointer; margin: 5px; font-weight: bold;
+
+    transition: 0.3s;
+
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+
+    white-space: nowrap; /* لمنع كسر النصوص في الأزرار */
+
+  }
+
+  button:hover { transform: scale(1.05); background: #fff; }
+
+  /* كروت المنتجات (الاحترافية) */
+
+  .section-box {
+
+      border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 15px;
+
+      padding: 15px; margin: 15px auto;
+
+      background: rgba(0,0,0,0.3); max-width: 95%;
+
+      overflow-x: auto;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      gap: 15px;
+
+  }
+
+  #itemsGrid.section-box, #mainCategories.section-box, #subCategories.section-box {
+
+      /* تعديلات لعرض الأزرار والكروت بشكل أفضل */
+
+      display: flex;
+
+  }
+
+  #mainCategories button, #subCategories button {
+
+      width: 45%; 
+
+      max-width: 200px; 
+
+      height: 60px;
+
+      font-size: 18px;
+
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+
+      background: linear-gradient(90deg, #00FFFF, #00BFFF);
+
+      color: #000;
+
+  }
+
+  .card {
+
+    width: 170px; /* حجم كارت أكبر قليلاً */
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 2px solid gold; /* حدود ذهبية واضحة */
+
+    border-radius: 15px; padding: 10px; 
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6); /* ظل نيوني ذهبي */
+
+    position: relative;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition: transform 0.3s;
+
+    text-align: right;
+
+  }
+
+  .card:hover { transform: translateY(-5px); }
+
+  .card img { 
+
+      width: 100%; height: 100px; border-radius: 10px; object-fit: cover; 
+
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+
+      margin-bottom: 8px;
+
+  }
+
+  .card h4 {
+
+      color: #00FFFF; /* اسم المنتج بلون نيون */
+
+      margin: 5px 0;
+
+      font-size: 16px;
+
+  }
+
+  .card .price {
+
+      display: block;
+
+      color: lime; 
+
+      font-weight: bold;
+
+      font-size: 18px;
+
+      margin: 5px 0;
+
+  }
+
+  .card p.id-status {
+
+      font-size: 10px; color: #aaa; margin: 0 0 10px 0;
+
+      display: flex;
+
+      justify-content: space-between;
+
+  }
+
+  .card button {
+
+      width: 100%; 
+
+      font-size: 14px; 
+
+      padding: 8px;
+
+      margin: 0;
+
+  }
+
+  .discount-tag {
+
+      position: absolute; top: -1px; right: -1px;
+
+      background: #FF4500; color: white; font-size: 10px; padding: 5px 8px;
+
+      border-radius: 0 15px 0 5px; 
+
+      font-weight: bold;
+
+      z-index: 10;
+
+  }
+
+  /* صفحة النجاح واللوحات الأخرى كما هي */
+
+  #successView {
+
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+
+      background: rgba(0,0,0,0.95);
+
+      z-index: 9999;
+
+      display: none;
+
+      flex-direction: column;
+
+      justify-content: center; align-items: center;
+
+  }
+
+  .success-content {
+
+      border: 2px solid lime; padding: 30px; border-radius: 20px;
+
+      background: #111;
+
+      box-shadow: 0 0 30px lime; max-width: 90%;
+
+  }
+
+  .hidden { display: none !important; }
+
+  /* جدول الطلبات للمشرف */
+
+  .admin-orders-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 10px;
+
+  }
+
+  .admin-orders-table th, .admin-orders-table td {
+
+    border: 1px solid #444;
+
+    padding: 8px;
+
+    font-size: 12px;
+
+    text-align: right;
+
+    vertical-align: top;
+
+  }
+
+  .admin-orders-table th {
+
+    background: #FFD700;
+
+    color: black;
+
+    white-space: nowrap;
+
+  }
+
+  .status-pending { background-color: rgba(255, 165, 0, 0.2); }
+
+  .status-completed { background-color: rgba(0, 128, 0, 0.2); }
+
+  .status-cancelled { background-color: rgba(255, 0, 0, 0.2); }
+
+</style>
+
+</head>
+
+<body>
+
+<div id="storeView" class="view-section active">
+
+    <h1>🔥 MENO STORE 🔥</h1>
+
+    
+
+    <div id="userStatusArea">
+
+        <p>تسوق الآن وادفع بالتحويل النقدي.</p>
+
+    </div>
+
+    
+
+    <div style="margin: 15px auto; max-width: 400px; display: flex; gap: 5px;">
+
+        <input type="text" id="searchInput" placeholder="ابحث باسم المنتج أو ID..." style="flex-grow: 1; margin: 0;">
+
+        <button onclick="handleSearch()" style="padding: 10px; margin: 0;">🔎</button>
+
+    </div>
+
+    <div id="searchResultArea" style="margin-top: 10px;"></div>
+
+    <div id="mainCategories" class="section-box"></div>
+
+    <div id="subCategories" class="section-box" style="display:none;"></div>
+
+    <div id="itemsGrid" class="section-box" style="display:none;"></div>
+
+    <hr style="border-color: #444; margin: 30px 0;">
+
+    <div>
+
+        <h3>للتواصل والدعم:</h3>
+
+        <button style="background-color: #25D366; color: white;" onclick="window.open('https://wa.me/201113318419')">💬 واتساب</button>
+
+        <button style="background-color: #0088CC; color: white;" onclick="window.open('https://t.me/Meno_store_bot')">📬 تليجرام</button>
+
+    </div>
+
+</div>
+
+<div id="paymentView" class="view-section">
+
+    <h2 style="color: #00FFFF;">💳 بوابة الدفع النقدي</h2>
+
+    <div class="section-box" style="background: rgba(20,20,20,0.9); display:block; max-width: 500px;">
+
+        <h3 id="payName" style="color:gold;">اسم المنتج</h3>
+
+        <p style="font-size: 20px;">الإجمالي: <span id="payPrice" style="color:lime;">0</span> ج</p>
+
+        
+
+        <label>الكمية:</label>
+
+        <input type="number" id="payQty" value="1" min="1" onchange="updateCalc()" style="width:60px;">
+
+        <div id="promoArea" style="margin: 15px 0; border: 1px dashed #555; padding: 10px;">
+
+            <p style="margin:5px; font-size:14px; color:#ccc;">هل لديك كود خصم؟</p>
+
+            <div style="display:flex; justify-content:center; gap:5px;">
+
+                <input type="text" id="clientPromoInput" placeholder="اكتب الكود" style="margin:0;">
+
+                <button onclick="checkPromo()" style="background:#0088CC; color:white; margin:0;">تطبيق</button>
+
+            </div>
+
+            <p id="promoStatus" style="font-size:12px; margin-top:5px;"></p>
+
+        </div>
+
+        
+
+        <div id="cashMethodSelection">
+
+            <h4 style="color:#00FFFF;">اختر وسيلة الدفع (تحويل نقدي)</h4>
+
+            <div id="cashSelectionButtons" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+
+                </div>
+
+        </div>
+
+        <div id="cashTransferDetails" class="hidden">
+
+            <h4 style="color:gold; border-bottom: 1px dotted #555; padding-bottom: 10px;">تفاصيل تحويل <span id="selectedCarrierName"></span></h4>
+
+            <div id="cashNumberDisplayArea">
+
+                <p style="color:#ccc;">حول المبلغ إلى هذا الرقم:</p>
+
+                <p id="transferNumberDisplay" style="color:lime; font-size:20px;">جاري التحميل...</p>
+
+            </div>
+
+            <label style="color:gold; display:block; margin-top:10px;" id="payFieldLabel">المطلوب:</label>
+
+            <input type="text" id="payFieldData" placeholder="البيانات المطلوبة">
+
+            <label style="color:gold; display:block; margin-top:10px;">رقم محفظتك (للمراجعة):</label>
+
+            <input type="text" id="payWallet" placeholder="رقم محفظة التحويل (مطلوب)">
+
+            <p style="color:#aaa; font-size:12px;">*يرجى التحويل ثم تأكيد الطلب.</p>
+
+            <button onclick="submitOrder()" style="width:100%; background:lime; color:black; font-size:18px;">تأكيد الدفع والطلب ✅</button>
+
+        </div>
+
+        
+
+        <button onclick="goHome()" style="width:100%; background:#444; color:white; margin-top: 15px;">إلغاء ❌</button>
+
+    </div>
+
+</div>
+
+<div id="successView">
+
+    <div class="success-content">
+
+        <h1 style="color: lime; font-size: 50px; margin: 0;">✔</h1>
+
+        <h2 style="color: gold;">تم استلام طلبك</h2>
+
+        <p style="color: white; font-size: 18px; line-height: 1.8; margin: 20px 0;">
+
+            تم استلام طلبك برجاء الانتظار حتي ان يري احد مختصينا الطلب<br>
+
+            لا يستغرق اكتر من اربعه وعشرون ساعه الا في الحالات الحرجه
+
+        </p>
+
+        <button onclick="goHomeFromSuccess()" style="background: gold; color: black; width: 100%;">عودة للمتجر 🛍️</button>
+
+    </div>
+
+</div>
+
+<div id="adminView" class="view-section">
+
+    <div style="display:flex; justify-content:space-between;">
+
+        <h2 style="color:red;">🛠️ لوحة التحكم</h2>
+
+        <button onclick="goHome()" style="background:#555; color:white;">خروج</button>
+
+    </div>
+
+    <div class="section-box" style="border-color:lime; display:block;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+
+            <h3 style="color:lime;">🛒 إدارة الطلبات</h3>
+
+            <button onclick="loadOrders()" style="font-size:12px; padding: 5px 10px; margin: 0; background:lime; color:black;">تحديث الطلبات</button> 
+
+        </div>
+
+        <div id="ordersListContent">
+
+            <p>اضغط على تحديث الطلبات لعرض الطلبات المعلقة والمكتملة.</p>
+
+        </div>
+
+    </div>
+
+    <div class="section-box" style="border-color:yellow; display:block;">
+
+        <h3 style="color:yellow;">💳 إدارة وسائل الدفع</h3>
+
+        
+
+        <div style="background:rgba(255,69,0,0.1); padding:10px; border-radius:8px; margin-bottom:15px;">
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+
+                <h4 style="color:red; margin: 0;">Vodafone Cash (قائمة الأرقام)</h4>
+
+                <button onclick="toggleDiv('addVodaCashDiv')" style="font-size:12px; padding: 5px 10px; margin: 0; background:#9932CC; color:white;">إضافة/إخفاء</button> 
+
+            </div>
+
+            
+
+            <div id="addVodaCashDiv" class="hidden" style="margin-top:10px;">
+
+                <input type="text" id="newVodaCashNumber" placeholder="أضف رقم فودافون كاش جديد" style="width:90%;">
+
+                <button onclick="addVodafoneCashNumber()" style="background:#FF4500; color:white; width:100%;">إضافة رقم</button>
+
+            </div>
+
+            <ul id="adminVodafoneList" style="margin-top: 10px;">
+
+            </ul>
+
+        </div>
+
+        <div style="background:rgba(0,255,255,0.1); padding:10px; border-radius:8px;">
+
+            <h4 style="color:#00FFFF;">شركات الاتصالات الأخرى (تفعيل/تعطيل)</h4>
+
+            
+
+            <div id="carrierConfigArea">
+
+                 </div>
+
+            <button onclick="saveCarrierConfig()" style="width:100%; background:#00FFFF; color:black; margin-top:10px;">حفظ إعدادات الشركات</button>
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="section-box" style="display:block;">
+
+        <h3 style="color:gold;">➕ إضافة سلعة/قسم</h3>
+
+        <select id="adminParentSelect" onchange="toggleItemFields()">
+
+            <option value="ROOT">-- قسم رئيسي جديد --</option>
+
+        </select>
+
+        <input type="text" id="newName" placeholder="اسم القسم / السلعة">
+
+        
+
+        <div id="itemInputs" style="display:none; border-top:1px solid #555; padding-top:10px;">
+
+            <input type="number" id="newPrice" placeholder="المبلغ (السعر) - يتم عرضه مباشرة">
+
+            <input type="number" id="newStock" placeholder="الكمية المتاحة (Stock)">
+
+            <input type="text" id="newOrderMsg" placeholder="رسالة الحقل المطلوب (مثلاً: رابط الفيديو)">
+
+            <input type="text" id="newImg" placeholder="رابط الصورة">
+
+            <input type="text" id="newDiscountMsg" placeholder="نص الخصم (اختياري: يظهر كعلامة)">
+
+        </div>
+
+        <div style="margin:10px;">
+
+             <input type="checkbox" id="isItemCheck" onchange="toggleItemFields()" style="width:20px;">
+
+             <label>هذا منتج (ليس قسم)</label>
+
+        </div>
+
+        
+
+        <button onclick="saveNewItem()" style="width:100%; background:#FF4500; color:white;">حفظ في المتجر 💾</button>
+
+    </div>
+
+    
+
+    <div class="section-box" style="border-color:red; margin-top:20px; display:block;">
+
+        <h3 style="color:red;">🗑️ حذف سلعة/قسم</h3>
+
+        <input type="text" id="deleteIdInput" placeholder="أدخل ID أو اسم العنصر للحذف">
+
+        <button onclick="deleteItemOrCategoryFromAdmin()" style="width:100%; background:red; color:white;">تأكيد الحذف ⚠️</button>
+
+        <p id="deleteStatus" style="color:#aaa;"></p>
+
+    </div>
+
+    <div class="section-box" style="border-color:#00FFFF; display:block;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+
+            <h3 style="color:#00FFFF;">💰 إدارة الخصومات</h3>
+
+            <div>
+
+                <button onclick="toggleDiv('promoCreateDiv')" style="font-size:12px;">إنشاء</button>
+
+                <button onclick="toggleDiv('promoListDiv')" style="font-size:12px;">القائمة</button>
+
+            </div>
+
+        </div>
+
+        <div id="promoCreateDiv" class="hidden" style="background:rgba(0,255,255,0.1); padding:10px; margin-top:10px; border-radius:10px;">
+
+            <input type="text" id="pCode" placeholder="كود الخصم (فريد)">
+
+            <input type="number" id="pPercent" placeholder="نسبة الخصم %">
+
+            <input type="text" id="pAffiliate" placeholder="اسم المسوق (Affiliate ID)">
+
+            <button onclick="createPromo()" style="width:100%; background:#0088CC; color:white;">إنشاء الكود</button>
+
+        </div>
+
+        <div id="promoListDiv" class="hidden" style="margin-top:10px;">
+
+            <div id="promoListContent">جاري التحميل...</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="adminLoginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:5000; justify-content:center; align-items:center;">
+
+    <div style="background:#222; padding:30px; border:2px solid gold; border-radius:15px; text-align:center;">
+
+        <h3 style="color:gold;">كود المشرف</h3>
+
+        <input type="password" id="adminPass"> 
+
+        <button onclick="checkAdmin()">دخول</button>
+
+        <button onclick="document.getElementById('adminLoginModal').style.display='none'" style="background:#555;">إلغاء</button>
+
+    </div>
+
+</div>
+
+<script type="module" src="app.js"></script> 
+
+</body>
+
+</html>
+    <script type="module" src="./script.js"></script>
+
+  </body>
+  
+</html>
